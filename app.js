@@ -20,9 +20,6 @@ const FREE_DELIVERY = 500;
 const state = { q: "", cat: "All", sort: "featured" };
 let cart = JSON.parse(localStorage.getItem("freshmart-cart") || "{}");
 
-const TW = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/";
-const tw = e => TW + [...e].map(c => c.codePointAt(0).toString(16)).join("-") + ".png";
-const twImg = (e, size) => `<img src="${tw(e)}" alt="" width="${size}" height="${size}" loading="lazy">`;
 const fmt = n => n.toLocaleString("en-EG") + " EGP";
 const cartList = () => Object.entries(cart)
   .map(([id, qty]) => ({ ...PRODUCTS.find(p => p.id === id), qty }))
@@ -61,7 +58,7 @@ function render() {
     const label = cart[p.id] ? "In cart ✓" : "Add";
     return `<div class="card reveal" data-id="${p.id}">
       ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
-      <div class="pic">${twImg(p.emoji, 44)}</div>
+      <div class="pic"><img src="img/${p.id}.jpg" alt="${p.name}" width="360" height="360" loading="lazy"></div>
       <h3>${p.name}</h3>
       <p class="unit">${p.unit}</p>
       <div class="row">
@@ -85,11 +82,11 @@ function renderCats() {
 function renderCart() {
   const list = cartList();
   if (!list.length) {
-    cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Add something fresh ' + twImg("🥬", 20) + '</p>';
+    cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Add something fresh</p>';
   } else {
     cartItems.innerHTML = list.map(p => `
       <div class="cart-line">
-        <div class="pic">${twImg(p.emoji, 30)}</div>
+        <div class="pic"><img src="img/${p.id}.jpg" alt="" width="52" height="52" loading="lazy"></div>
         <div>
           <h4>${p.name}</h4>
           <p class="line-price">${fmt(p.price)} · ${p.unit}</p>
@@ -104,7 +101,7 @@ function renderCart() {
   const sum = cartSum();
   cartTotal.textContent = fmt(sum);
   deliveryNote.textContent = sum >= FREE_DELIVERY
-    ? "You unlocked free delivery " + twImg("🎉", 16)
+    ? "You unlocked free delivery"
     : sum > 0 ? "Add " + fmt(FREE_DELIVERY - sum) + " more for free delivery" : "";
   document.getElementById("checkoutBtn").disabled = !list.length;
 }
@@ -159,7 +156,7 @@ document.getElementById("checkoutForm").addEventListener("submit", e => {
   saveCart(); render(); renderCart();
   checkoutModal.hidden = true;
   e.target.reset();
-  showToast("Order placed! Thanks " + name + ", delivery is on the way " + twImg("🚚", 16));
+  showToast("Order placed! Thanks " + name + ", delivery is on the way ");
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeDrawer(); checkoutModal.hidden = true; }
