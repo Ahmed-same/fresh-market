@@ -6,6 +6,8 @@
   <title>FreshMart — groceries delivered to your door</title>
   <meta name="description" content="A friendly online supermarket: dairy, bakery, fruits, vegetables and more.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235b8a3c'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,8 +20,8 @@
         <span class="brand-mark">F</span>
         <span class="brand-name">FreshMart</span>
       </a>
-      <form class="header-search" id="searchForm">
-        <input type="search" id="searchInput" placeholder="Search milk, bread, mango…" autocomplete="off">
+      <form class="header-search" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="Search milk, bread, mango…" autocomplete="off" aria-label="Search products">
       </form>
       <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
@@ -33,7 +35,7 @@
       <div class="hero-text">
         <p class="eyebrow">Groceries in 60 minutes</p>
         <h1>Everything fresh,<br>from our <em>shelves</em> to your door.</h1>
-        <p class="hero-sub">42 everyday products across dairy, bakery, fruits, vegetables and more — with free delivery over 500 EGP.</p>
+        <p class="hero-sub"><span id="prodCount">42</span> everyday products across dairy, bakery, fruits, vegetables and more — with free delivery over 500 EGP.</p>
         <div class="hero-perks">
           <span>Same-day delivery</span><span>Picked fresh daily</span><span>Pay cash or card</span>
         </div>
@@ -71,7 +73,7 @@
   </footer>
 
   <div class="overlay" id="overlay" hidden></div>
-  <aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <aside class="drawer" id="drawer" aria-label="Shopping cart" role="dialog" aria-modal="true" inert>
     <div class="drawer-head">
       <h2>Your cart</h2>
       <button class="icon-x" id="closeDrawer" aria-label="Close cart">×</button>
@@ -80,6 +82,7 @@
     <div class="drawer-foot" id="cartFoot">
       <div class="delivery-note" id="deliveryNote"></div>
       <div class="total-row"><span>Subtotal</span><strong id="cartTotal">0 EGP</strong></div>
+      <div class="total-row fee-row"><span>Delivery</span><strong id="deliveryFee">—</strong></div>
       <button class="checkout-btn" id="checkoutBtn">Checkout</button>
     </div>
   </aside>
@@ -90,20 +93,22 @@
       <button class="icon-x" data-close aria-label="Close">×</button>
       <h2 id="ckTitle">Checkout</h2>
       <form id="checkoutForm" class="checkout-form">
-        <input type="text" id="ckName" placeholder="Full name" required>
-        <input type="tel" id="ckPhone" placeholder="Phone number" required>
-        <input type="text" id="ckAddress" placeholder="Delivery address" required>
+        <input type="text" id="ckName" placeholder="Full name" autocomplete="name" required>
+        <input type="tel" id="ckPhone" placeholder="Phone number (01xxxxxxxxx)" autocomplete="tel" inputmode="numeric" pattern="01[0125][0-9]{8}" title="Egyptian mobile number, e.g. 01012345678" required>
+        <input type="text" id="ckAddress" placeholder="Delivery address" autocomplete="street-address" required>
         <div class="pay-row" role="group" aria-label="Payment method">
           <label><input type="radio" name="pay" value="cash" checked> Cash on delivery</label>
           <label><input type="radio" name="pay" value="card"> Card on delivery</label>
         </div>
+        <div class="total-row"><span>Subtotal</span><strong id="ckSubtotal"></strong></div>
+        <div class="total-row fee-row"><span>Delivery</span><strong id="ckDelivery"></strong></div>
         <div class="total-row big"><span>Total</span><strong id="ckTotal"></strong></div>
-        <button type="submit" class="checkout-btn">Place order</button>
+        <button type="submit" class="checkout-btn" id="placeOrderBtn">Place order</button>
       </form>
     </div>
   </div>
 
-  <div class="toast" id="toast" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
